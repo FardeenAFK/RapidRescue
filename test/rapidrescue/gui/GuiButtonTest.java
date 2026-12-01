@@ -8,7 +8,7 @@
  *   MD Zahirul Islam - 1702600421
  *   Km TARIFUL ISLAM SHOCCHO - 1702500411
  *
- * Written by: Md Fardeen Islam (1702600414) - testing
+ * Written by: Md Fardeen Islam (1702600414) - interface test
  */
 package rapidrescue.gui;
 

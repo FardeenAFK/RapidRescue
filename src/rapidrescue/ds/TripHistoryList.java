@@ -8,7 +8,7 @@
  *   MD Zahirul Islam - 1702600421
  *   Km TARIFUL ISLAM SHOCCHO - 1702500411
  *
- * Written by: MD Zahirul Islam (1702600421)
+ * Written by: MD Zahirul Islam (1702600421) - singly linked list with tail
  */
 package rapidrescue.ds;
 

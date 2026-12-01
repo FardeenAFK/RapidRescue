@@ -1,0 +1,56 @@
+[
+ [
+  "hook",
+  [
+   "When someone calls for an ambulance, every second counts."
+  ]
+ ],
+ [
+  "problem",
+  [
+   "But a simple queue serves whoever called first."
+  ]
+ ],
+ [
+  "reveal",
+  [
+   "RapidRescue always helps the most urgent call first."
+  ]
+ ],
+ [
+  "register",
+  [
+   "Register the call."
+  ]
+ ],
+ [
+  "queue",
+  [
+   "The queue sorts itself."
+  ]
+ ],
+ [
+  "dispatch",
+  [
+   "Dispatch the top call."
+  ]
+ ],
+ [
+  "complete",
+  [
+   "Complete the trip, and the free ambulance takes the next one."
+  ]
+ ],
+ [
+  "review",
+  [
+   "Search and review every trip."
+  ]
+ ],
+ [
+  "cta",
+  [
+   "RapidRescue. Free on GitHub."
+  ]
+ ]
+]

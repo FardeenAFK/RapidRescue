@@ -8,7 +8,7 @@
  *   MD Zahirul Islam - 1702600421
  *   Km TARIFUL ISLAM SHOCCHO - 1702500411
  *
- * Written by: Km TARIFUL ISLAM SHOCCHO (1702500411)
+ * Written by: Km TARIFUL ISLAM SHOCCHO (1702500411) - min-heap priority queue
  */
 package rapidrescue.ds;
 

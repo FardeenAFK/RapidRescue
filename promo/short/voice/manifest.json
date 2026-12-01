@@ -1,0 +1,85 @@
+[
+ {
+  "scene": "hook",
+  "line": 0,
+  "text": "When someone calls for an ambulance, every second counts.",
+  "file": "hook_0.wav",
+  "dur": 3.244,
+  "heard": "When someone calls for an ambulance, every second counts.",
+  "missing": []
+ },
+ {
+  "scene": "problem",
+  "line": 0,
+  "text": "But a simple queue serves whoever called first.",
+  "file": "problem_0.wav",
+  "dur": 2.508,
+  "heard": "But a simple cue serves whoever called first.",
+  "missing": [
+   "queue"
+  ]
+ },
+ {
+  "scene": "reveal",
+  "line": 0,
+  "text": "RapidRescue always helps the most urgent call first.",
+  "file": "reveal_0.wav",
+  "dur": 3.23,
+  "heard": "Rapid Rescue always helps the most urgent call first.",
+  "missing": []
+ },
+ {
+  "scene": "register",
+  "line": 0,
+  "text": "Register the call.",
+  "file": "register_0.wav",
+  "dur": 1.106,
+  "heard": "Register the call.",
+  "missing": []
+ },
+ {
+  "scene": "queue",
+  "line": 0,
+  "text": "The queue sorts itself.",
+  "file": "queue_0.wav",
+  "dur": 1.367,
+  "heard": "The queue sorts itself.",
+  "missing": []
+ },
+ {
+  "scene": "dispatch",
+  "line": 0,
+  "text": "Dispatch the top call.",
+  "file": "dispatch_0.wav",
+  "dur": 1.272,
+  "heard": "Dispatch the top call.",
+  "missing": []
+ },
+ {
+  "scene": "complete",
+  "line": 0,
+  "text": "Complete the trip, and the free ambulance takes the next one.",
+  "file": "complete_0.wav",
+  "dur": 3.238,
+  "heard": "Complete the trip, and the free ambulance takes the next one.",
+  "missing": []
+ },
+ {
+  "scene": "review",
+  "line": 0,
+  "text": "Search and review every trip.",
+  "file": "review_0.wav",
+  "dur": 1.798,
+  "heard": "Search and review every trip.",
+  "missing": []
+ },
+ {
+  "scene": "cta",
+  "line": 0,
+  "text": "RapidRescue. Free on GitHub.",
+  "file": "cta_0.wav",
+  "dur": 2.157,
+  "heard": "Rapid Rescue, free on GitHub.",
+  "missing": []
+ }
+]

@@ -19,3 +19,15 @@ promo/voice/clips/
 promo/tools/classes/
 promo/footage/
 promo/RapidRescue-Explainer.mp4
+presentation/node_modules/
+presentation/package-lock.json
+presentation/qa/
+promo/short/film/.hyperframes/
+promo/short/film/qc/
+promo/short/film/steps.mp4
+promo/short/*.mp4
+promo/short/*.wav
+promo/short/parts.txt
+promo/short/voice/clips/
+promo/RapidRescue-Explainer-GitHub.mp4
+presentation/*.pptx

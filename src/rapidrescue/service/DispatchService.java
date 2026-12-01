@@ -8,10 +8,9 @@
  *   MD Zahirul Islam - 1702600421
  *   Km TARIFUL ISLAM SHOCCHO - 1702500411
  *
- * Written by: Km TARIFUL ISLAM SHOCCHO (1702500411) - dispatch logic
- *             MD Zahirul Islam (1702600421) - fleet array and search
- *             Md Fardeen Islam (1702600414) - statistics
- *             All members - integration
+ * Written by: Km TARIFUL ISLAM SHOCCHO (1702500411) - register, validation, duplicates, dispatch
+ *             MD Zahirul Islam (1702600421) - complete trip, auto-dispatch, search
+ *             Md Fardeen Islam (1702600414) - fleet array, statistics
  */
 package rapidrescue.service;
 
