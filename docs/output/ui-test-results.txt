@@ -1,0 +1,47 @@
+PASS  Start: queue shows the empty state
+PASS  Start: KPIs read 0 waiting, 5 / 5 free
+PASS  Load demo calls: 5 calls in the queue
+PASS  Load demo calls: C102 (Critical, first to call) is next
+PASS  Load demo calls twice: nothing added, clear message
+PASS  Emergency menu opens and lists types
+PASS  Picking 'Stroke' fills the emergency box
+PASS  Severity chip 1 selects severity 1
+PASS  Severity chip 2 selects severity 2
+PASS  Severity chip 3 selects severity 3
+PASS  Severity chip 4 selects severity 4
+PASS  Register with bad phone: inline error, input kept
+PASS  Register with a phone that has an open call: duplicate refused
+PASS  Clear empties every field and the severity
+PASS  Register without severity: asks to choose one
+PASS  Register valid call: C106 added, form cleared
+PASS  Enter key in a field registers the call (C107)
+PASS  Dispatch 5 times: 0 / 5 free, 2 still waiting
+PASS  All busy: button disabled and card explains why
+PASS  Clicking tab 'Statistics' shows it
+PASS  Clicking tab 'History' shows it
+PASS  Clicking tab 'Fleet' shows it
+PASS  Clicking tab 'Queue' shows it
+PASS  Complete trip with text: refused
+PASS  Complete trip with 0 min: refused
+PASS  Complete trip cancelled: nothing changes
+PASS  Complete trip 18 min: saved, freed ambulance takes the next waiting call
+PASS  Three trips completed, average shown
+PASS  Dispatch is enabled again when the queue is empty and ambulances are free
+PASS  'Fastest first' sorts history with Insertion Sort
+PASS  'Completion order' restores the list order
+PASS  Search c102 finds C102 (any case)
+PASS  Search C999: 'not found' message
+PASS  Search blank: asks for an ID
+PASS  Enter in the search box searches (C107 is on a trip)
+PASS  Shortcut Cmd/Ctrl+F opens History for searching
+PASS  Shortcut Cmd/Ctrl+D dispatches, or explains why it cannot
+PASS  Queue shows live waiting time
+PASS  Statistics tab shows the overview and severity bars
+PASS  New session, then Cancel: nothing is cleared
+PASS  New session, then OK: everything cleared
+PASS  Play demo starts the guided demo with a caption
+PASS  Next through every demo step: no errors, demo reaches its last step
+PASS  Stop demo button is shown
+PASS  Stop demo hides the caption and ends the demo
+
+45 passed, 0 failed

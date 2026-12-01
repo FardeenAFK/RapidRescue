@@ -1,0 +1,82 @@
+[
+ [
+  "hook",
+  [
+   "When someone calls for an ambulance, every second counts."
+  ]
+ ],
+ [
+  "problem",
+  [
+   "But a simple queue serves calls in the order they arrive.",
+   "A sprained ankle that called first would be sent help before a cardiac arrest."
+  ]
+ ],
+ [
+  "reveal",
+  [
+   "That's why we built RapidRescue.",
+   "A dispatch desk that always sends help to the most urgent call first."
+  ]
+ ],
+ [
+  "register",
+  [
+   "When a call comes in, type the caller's name, phone and location, and pick the emergency.",
+   "Choose a severity, from Critical to Minor, then press Register call."
+  ]
+ ],
+ [
+  "queue",
+  [
+   "The queue sorts itself.",
+   "The most severe call is always on top, and equal calls keep their arrival order."
+  ]
+ ],
+ [
+  "dispatch",
+  [
+   "Dispatch next call sends the top call to the first free ambulance.",
+   "If every ambulance is busy, the call waits safely in line."
+  ]
+ ],
+ [
+  "fleet",
+  [
+   "In Fleet, press Complete trip when a crew reports back.",
+   "The response time is filled in for you, and the free ambulance goes straight to the next waiting call."
+  ]
+ ],
+ [
+  "history",
+  [
+   "History keeps every finished trip.",
+   "Sort them fastest first, or search any call by its ID."
+  ]
+ ],
+ [
+  "stats",
+  [
+   "And Statistics sum up the whole shift."
+  ]
+ ],
+ [
+  "usecase",
+  [
+   "It's made for ambulance services, hospital and campus emergency desks, and event medical teams."
+  ]
+ ],
+ [
+  "inside",
+  [
+   "Inside, a priority queue built on a heap, a linked list and an array do the work, with linear search and insertion sort."
+  ]
+ ],
+ [
+  "cta",
+  [
+   "RapidRescue is free on GitHub, for Windows and Mac.",
+   "Download it, and press Play demo to see it in action."
+  ]
+ ]
+]

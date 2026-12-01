@@ -1,0 +1,22 @@
+RapidRescue - Ambulance Dispatch & Emergency Response
+
+WINDOWS
+  Open the RapidRescue folder and double-click RapidRescue.exe
+  To show the guided demo, double-click Play-Demo.bat
+  If Windows shows "Windows protected your PC", click "More info", then "Run anyway".
+  (The app is not signed by Microsoft; it is safe to run.)
+
+MAC
+  Double-click RapidRescue.app. The first time, right-click it and choose Open,
+  then click Open again (the app is not signed by Apple).
+  To show the guided demo, double-click "Play Demo.command".
+
+No Java installation is needed: Java is included inside the app.
+
+Using it
+  1. Type the caller's name, phone and location, pick the emergency and its severity.
+  2. Click Register call. The most severe call goes to the top of the queue.
+  3. Click Dispatch next call to send it to the first free ambulance.
+  4. In Fleet, click Complete trip when a crew reports back.
+  5. History lets you search any call and sort trips by response time.
+  Shortcuts: Ctrl+N new call, Ctrl+D dispatch next, Ctrl+F find a call (Cmd on a Mac).

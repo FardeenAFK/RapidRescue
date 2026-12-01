@@ -1,0 +1,20 @@
+PASS  TC1 Priority order: Minor, Cardiac, Accident -> C102, C103, C101 (slide 3)
+PASS  TC2 Tie-break: equal severity is first come, first served
+PASS  TC3 Heap stays correct for 100 random calls (grows past start capacity)
+PASS  TC4 Search finds C101 in history, pending and active calls
+PASS  TC5 Insertion Sort by response time: 25, 8, 15, 8 -> 8, 8, 15, 25 (stable)
+PASS  TC6 Busy fleet: call waits, then is auto-sent when an ambulance is freed
+PASS  TC7 Statistics: count, average, fastest, slowest
+PASS  TC8 Empty queue: peek and extract return null; dispatch gives a clear error
+PASS  TC9 Empty history: search, sort and display do not crash
+PASS  TC10 Linked list head and tail: single node, then many
+PASS  TC11 Invalid: unknown ID C999 -> not found (null)
+PASS  TC12 Invalid: blank name, bad phone, blank location, severity 0 and 5
+PASS  TC13 Invalid: complete a free ambulance / unknown ambulance
+PASS  TC14 Duplicate: same phone with an open call is refused; allowed after completion
+PASS  TC15 Boundary: severity 1 and 4, response 1 and 240 ok; 0 and 241 refused
+PASS  TC16 Boundary: every ambulance busy, then all freed
+PASS  TC17 Demo data loaded twice: second time adds nothing (no half-load, no crash)
+PASS  TC18 Names in any alphabet are accepted (e.g. Bangla), digits are not
+
+18 passed, 0 failed

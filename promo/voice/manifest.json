@@ -1,0 +1,182 @@
+[
+ {
+  "scene": "hook",
+  "line": 0,
+  "text": "When someone calls for an ambulance, every second counts.",
+  "file": "hook_0.wav",
+  "dur": 3.244,
+  "heard": "When someone calls for an ambulance, every second counts.",
+  "missing": []
+ },
+ {
+  "scene": "problem",
+  "line": 0,
+  "text": "But a simple queue serves calls in the order they arrive.",
+  "file": "problem_0.wav",
+  "dur": 3.293,
+  "heard": "But a simple queue serves calls in the order they arrive.",
+  "missing": []
+ },
+ {
+  "scene": "problem",
+  "line": 1,
+  "text": "A sprained ankle that called first would be sent help before a cardiac arrest.",
+  "file": "problem_1.wav",
+  "dur": 4.481,
+  "heard": "A sprained ankle that called first would be sent help before a cardiac arrest.",
+  "missing": []
+ },
+ {
+  "scene": "reveal",
+  "line": 0,
+  "text": "That's why we built RapidRescue.",
+  "file": "reveal_0.wav",
+  "dur": 1.839,
+  "heard": "That's why we built Rapid Rescue.",
+  "missing": []
+ },
+ {
+  "scene": "reveal",
+  "line": 1,
+  "text": "A dispatch desk that always sends help to the most urgent call first.",
+  "file": "reveal_1.wav",
+  "dur": 3.875,
+  "heard": "A dispatch desk that always sends help to the most urgent call first.",
+  "missing": []
+ },
+ {
+  "scene": "register",
+  "line": 0,
+  "text": "When a call comes in, type the caller's name, phone and location, and pick the emergency.",
+  "file": "register_0.wav",
+  "dur": 5.159,
+  "heard": "When a call comes in, type the caller's name, phone, and location, and pick the emergency.",
+  "missing": []
+ },
+ {
+  "scene": "register",
+  "line": 1,
+  "text": "Choose a severity, from Critical to Minor, then press Register call.",
+  "file": "register_1.wav",
+  "dur": 4.073,
+  "heard": "Choose a severity from critical to minor, then press register call.",
+  "missing": []
+ },
+ {
+  "scene": "queue",
+  "line": 0,
+  "text": "The queue sorts itself.",
+  "file": "queue_0.wav",
+  "dur": 1.367,
+  "heard": "The queue sorts itself.",
+  "missing": []
+ },
+ {
+  "scene": "queue",
+  "line": 1,
+  "text": "The most severe call is always on top, and equal calls keep their arrival order.",
+  "file": "queue_1.wav",
+  "dur": 4.847,
+  "heard": "The most severe call is always on top, and equal calls keep their arrival order.",
+  "missing": []
+ },
+ {
+  "scene": "dispatch",
+  "line": 0,
+  "text": "Dispatch next call sends the top call to the first free ambulance.",
+  "file": "dispatch_0.wav",
+  "dur": 3.852,
+  "heard": "Dispatch Next Call sends the top call to the first free ambulance.",
+  "missing": []
+ },
+ {
+  "scene": "dispatch",
+  "line": 1,
+  "text": "If every ambulance is busy, the call waits safely in line.",
+  "file": "dispatch_1.wav",
+  "dur": 3.592,
+  "heard": "If every ambulance is busy, the call waits safely in line.",
+  "missing": []
+ },
+ {
+  "scene": "fleet",
+  "line": 0,
+  "text": "In Fleet, press Complete trip when a crew reports back.",
+  "file": "fleet_0.wav",
+  "dur": 3.042,
+  "heard": "In fleet, press complete trip when a crew reports back.",
+  "missing": []
+ },
+ {
+  "scene": "fleet",
+  "line": 1,
+  "text": "The response time is filled in for you, and the free ambulance goes straight to the next waiting call.",
+  "file": "fleet_1.wav",
+  "dur": 5.24,
+  "heard": "The response time is filled in for you, and the free ambulance goes straight to the next  waiting call.",
+  "missing": []
+ },
+ {
+  "scene": "history",
+  "line": 0,
+  "text": "History keeps every finished trip.",
+  "file": "history_0.wav",
+  "dur": 1.937,
+  "heard": "History keeps every finished trip.",
+  "missing": []
+ },
+ {
+  "scene": "history",
+  "line": 1,
+  "text": "Sort them fastest first, or search any call by its ID.",
+  "file": "history_1.wav",
+  "dur": 3.606,
+  "heard": "Sort them fastest first, or search any call by its ID.",
+  "missing": []
+ },
+ {
+  "scene": "stats",
+  "line": 0,
+  "text": "And Statistics sum up the whole shift.",
+  "file": "stats_0.wav",
+  "dur": 2.068,
+  "heard": "and statistics sum up the whole shift.",
+  "missing": []
+ },
+ {
+  "scene": "usecase",
+  "line": 0,
+  "text": "It's made for ambulance services, hospital and campus emergency desks, and event medical teams.",
+  "file": "usecase_0.wav",
+  "dur": 6.188,
+  "heard": "It's made for ambulance services, hospital and campus emergency desks, and event medical  teams.",
+  "missing": []
+ },
+ {
+  "scene": "inside",
+  "line": 0,
+  "text": "Inside, a priority queue built on a heap, a linked list and an array do the work, with linear search and insertion sort.",
+  "file": "inside_0.wav",
+  "dur": 7.527,
+  "heard": "Inside, a priority queue built on a heap, a linked list, and an array do the work, with  linear search and insertion sort.",
+  "missing": []
+ },
+ {
+  "scene": "cta",
+  "line": 0,
+  "text": "RapidRescue is free on GitHub, for Windows and Mac.",
+  "file": "cta_0.wav",
+  "dur": 3.436,
+  "heard": "Rapid Rescue is free on GitHub for Windows and Mac.",
+  "missing": []
+ },
+ {
+  "scene": "cta",
+  "line": 1,
+  "text": "Download it, and press Play demo to see it in action.",
+  "file": "cta_1.wav",
+  "dur": 2.844,
+  "heard": "Download it and press play demo to see it in action.",
+  "missing": []
+ }
+]

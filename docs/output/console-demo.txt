@@ -1,0 +1,96 @@
+==============================================
+ RapidRescue - Ambulance Dispatch (console)
+==============================================
+Choose: 5 demo calls loaded.
+
+Choose: 1. C102 | Cardiac arrest | Sev 1 (Critical) | Dhanmondi 27
+2. C105 | Stroke | Sev 1 (Critical) | Uttara Sector 7
+3. C103 | Road accident | Sev 2 (Serious) | Airport Road
+4. C104 | Breathing difficulty | Sev 3 (Moderate) | Gulshan 2
+5. C101 | Fall / fracture | Sev 4 (Minor) | Mirpur 10
+
+Choose: C102 | Cardiac arrest | Sev 1 (Critical) | Dhanmondi 27
+Ambulance A-01 assigned
+Pending calls: 4
+
+Choose: C105 | Stroke | Sev 1 (Critical) | Uttara Sector 7
+Ambulance A-02 assigned
+Pending calls: 3
+
+Choose: C103 | Road accident | Sev 2 (Serious) | Airport Road
+Ambulance A-03 assigned
+Pending calls: 2
+
+Choose: C104 | Breathing difficulty | Sev 3 (Moderate) | Gulshan 2
+Ambulance A-04 assigned
+Pending calls: 1
+
+Choose: C101 | Fall / fracture | Sev 4 (Minor) | Mirpur 10
+Ambulance A-05 assigned
+Pending calls: 0
+
+Choose: No pending calls.
+
+Choose: A-01 | On trip -> C102
+A-02 | On trip -> C105
+A-03 | On trip -> C103
+A-04 | On trip -> C104
+A-05 | On trip -> C101
+Ambulance ID (e.g. A-01): Response time in minutes: Completed: C102 in 18 min. Added to history.
+
+Choose: A-01 | Available
+A-02 | On trip -> C105
+A-03 | On trip -> C103
+A-04 | On trip -> C104
+A-05 | On trip -> C101
+Ambulance ID (e.g. A-01): Response time in minutes: Completed: C105 in 9 min. Added to history.
+
+Choose: A-01 | Available
+A-02 | Available
+A-03 | On trip -> C103
+A-04 | On trip -> C104
+A-05 | On trip -> C101
+Ambulance ID (e.g. A-01): Response time in minutes: Completed: C103 in 22 min. Added to history.
+
+Choose: A-01 | Available
+A-02 | Available
+A-03 | Available
+A-04 | On trip -> C104
+A-05 | On trip -> C101
+Ambulance ID (e.g. A-01): Response time in minutes: Completed: C104 in 12 min. Added to history.
+
+Choose: C102 | Cardiac arrest | Sev 1 | A-01 | 18 min
+C105 | Stroke | Sev 1 | A-02 | 9 min
+C103 | Road accident | Sev 2 | A-03 | 22 min
+C104 | Breathing difficulty | Sev 3 | A-04 | 12 min
+
+Choose: Trips by response time (Insertion Sort):
+C105 | Stroke | 9 min
+C104 | Breathing difficulty | 12 min
+C102 | Cardiac arrest | 18 min
+C103 | Road accident | 22 min
+
+Choose: Call ID: Call ID     : C103
+Status      : COMPLETED
+Severity    : 2 (Serious)
+Emergency   : Road accident
+Location    : Airport Road
+Caller      : Karim Hasan (01711000103)
+Registered  : 01:44:53
+Ambulance   : A-03
+Response    : 22 min
+
+Choose: Call ID: Call C999 not found.
+
+Choose: Calls registered      : 5
+Waiting in queue      : 0
+Ambulances on trip    : 1 of 5
+Ambulances free       : 4
+Trips completed       : 4
+Average response time : 15.3 min
+Fastest trip          : C105 (9 min)
+Slowest trip          : C103 (22 min)
+Waiting by severity   : Critical 0, Serious 0, Moderate 0, Minor 0
+Completed by severity : Critical 2, Serious 1, Moderate 1, Minor 0
+
+Choose: Goodbye.

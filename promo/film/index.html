@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family:"RR Display"; font-weight:400; src: local("InterDisplay-Regular"), local("Inter Display"); }
+  @font-face { font-family:"RR Display"; font-weight:500; src: local("InterDisplay-Medium"), local("Inter Display Medium"); }
+  @font-face { font-family:"RR Display"; font-weight:600; src: local("InterDisplay-SemiBold"), local("Inter Display SemiBold"); }
+  @font-face { font-family:"RR Display"; font-weight:700; src: local("InterDisplay-Bold"), local("Inter Display Bold"); }
+  @font-face { font-family:"RR Mono"; src: local("Menlo-Regular"), local("Menlo"); }
+  :root { --bg:#F5F5F7; --ink:#1D1D1F; --muted:#6E6E73; --faint:#86868B; --line:#E5E5EA;
+          --blue:#0071E3; --red:#E0352B; --crit:#FF3B30; --ser:#FF9500; --mod:#FFCC00; --min:#34C759;
+          --font: "RR Display", sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); }
+  #root { position:relative; width:1920px; height:1080px; font-family:var(--font); color:var(--ink); background:var(--bg); }
+  .scene { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; }
+  .w { display:inline-block; opacity:0; white-space:pre; }
+  .h1 { font-size:96px; font-weight:600; letter-spacing:-0.035em; line-height:1.08; text-align:center; max-width:1500px; }
+  .h2 { font-size:58px; font-weight:600; letter-spacing:-0.03em; text-align:center; }
+  .muted { color:var(--muted); }
+  /* hook slam */
+  #slam { position:absolute; inset:0; background:var(--red); display:flex; align-items:center; justify-content:center;
+          clip-path: inset(46% 44% 46% 44% round 28px); opacity:0; }
+  #slam .t { color:#fff; font-size:150px; font-weight:700; letter-spacing:-0.045em; }
+  /* call cards */
+  .row { display:flex; gap:36px; margin-top:64px; }
+  .call { width:420px; padding:30px 32px; background:#fff; border-radius:24px;
+          box-shadow:0 2px 6px rgba(0,0,0,.05), 0 24px 60px rgba(0,0,0,.08); opacity:0; position:relative; }
+  .call .id { font-size:28px; font-weight:600; color:var(--faint); letter-spacing:-0.01em; }
+  .call .what { font-size:40px; font-weight:600; letter-spacing:-0.03em; margin:8px 0 18px; }
+  .pill { display:inline-flex; align-items:center; gap:10px; font-size:28px; font-weight:700; padding:7px 16px 7px 14px; border-radius:999px; }
+  .pill i { width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .p-crit { background:#FFECEB; color:#D70015; } .p-crit i { background:var(--crit); }
+  .p-ser  { background:#FFF3E3; color:#B25000; } .p-ser i { background:var(--ser); }
+  .p-mod  { background:#FFF8DC; color:#8A6100; } .p-mod i { background:var(--mod); }
+  .p-min  { background:#E8F7EC; color:#1F7A35; } .p-min i { background:var(--min); }
+  .tag { position:absolute; top:-24px; right:24px; background:var(--ink); color:#fff; font-size:28px; font-weight:600;
+         padding:8px 14px; border-radius:999px; }
+  .note { margin-top:54px; font-size:40px; font-weight:600; letter-spacing:-0.02em; color:#D70015; opacity:0; }
+  .amb { position:absolute; left:0; top:-96px; display:flex; align-items:center; gap:14px; background:var(--red); color:#fff; font-size:28px;
+         font-weight:700; padding:12px 22px 12px 14px; border-radius:999px; opacity:0; box-shadow:0 12px 30px rgba(224,53,43,.35); }
+  .amb .x { width:34px; height:34px; border-radius:10px; background:#fff; position:relative; }
+  .amb .x:before, .amb .x:after { content:""; position:absolute; background:var(--red); border-radius:2px; }
+  .amb .x:before { left:14px; top:7px; width:6px; height:20px; } .amb .x:after { left:7px; top:14px; width:20px; height:6px; }
+  /* logo */
+  .logo { width:150px; height:150px; border-radius:40px; background:var(--crit); position:relative;
+          box-shadow:0 20px 50px rgba(255,59,48,.35); }
+  .logo:before, .logo:after { content:""; position:absolute; background:#fff; border-radius:8px; }
+  .logo:before { left:60px; top:33px; width:30px; height:84px; } .logo:after { left:33px; top:60px; width:84px; height:30px; }
+  .brand { display:flex; align-items:center; gap:40px; }
+  .name { font-size:150px; font-weight:700; letter-spacing:-0.05em; }
+  .name span { opacity:0; }
+  /* walkthrough */
+  #device { position:absolute; left:270px; top:118px; width:1380px; height:833px; border-radius:22px; overflow:hidden;
+            background:#fff; box-shadow:0 3px 10px rgba(0,0,0,.06), 0 40px 90px rgba(0,0,0,.16); opacity:0; }
+  #device video { width:100%; height:100%; object-fit:cover; display:block; }
+  #chiprow { position:absolute; left:270px; top:44px; display:flex; align-items:center; gap:16px; opacity:0; }
+  #chip { background:var(--blue); color:#fff; font-size:32px; font-weight:700; letter-spacing:-0.01em; padding:12px 24px; border-radius:999px; }
+  #step { font-size:28px; font-weight:600; color:var(--faint); }
+  #cap { position:absolute; left:160px; right:160px; top:972px; text-align:center; font-size:36px; font-weight:600;
+         letter-spacing:-0.015em; line-height:1.3; color:var(--ink); }
+  /* use cases */
+  .grid { display:grid; grid-template-columns:repeat(4, 360px); gap:30px; margin-top:70px; }
+  .uc { background:#fff; border-radius:26px; padding:36px 32px; height:250px; opacity:0;
+        box-shadow:0 2px 6px rgba(0,0,0,.05), 0 24px 60px rgba(0,0,0,.08); display:flex; flex-direction:column; justify-content:space-between; }
+  .uc .dot { width:64px; height:64px; border-radius:18px; }
+  .uc .lab { font-size:36px; font-weight:600; letter-spacing:-0.025em; line-height:1.15; }
+  /* inside */
+  #dark { width:1560px; height:780px; border-radius:36px; background:#1D1D1F; color:#fff; padding:70px 80px; opacity:0;
+          box-shadow:0 40px 90px rgba(0,0,0,.25); }
+  #dark .k { font-size:28px; font-weight:700; color:#8E8E93; letter-spacing:.08em; margin-bottom:26px; }
+  .chips { display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; margin-bottom:56px; }
+  .chips.two { grid-template-columns:repeat(2, 1fr); width:66%; }
+  .ch { background:#2C2C2E; border-radius:22px; padding:28px 30px; opacity:0; border-left:6px solid var(--blue); }
+  .ch b { display:block; font-size:38px; font-weight:600; letter-spacing:-0.02em; }
+  .ch span { display:block; margin-top:8px; font-size:28px; color:#AEAEB2; }
+  .ch code { font-family:"RR Mono", monospace; font-size:28px; color:#64D2FF; display:block; margin-top:14px; }
+  /* cta */
+  #cta { position:absolute; inset:0; background:var(--blue); clip-path:circle(0px at 50% 50%); display:flex; flex-direction:column;
+         align-items:center; justify-content:center; color:#fff; opacity:0; }
+  #cta .logo { background:#fff; box-shadow:none; width:120px; height:120px; border-radius:32px; }
+  #cta .logo:before { background:var(--crit); left:48px; top:26px; width:24px; height:68px; }
+  #cta .logo:after { background:var(--crit); left:26px; top:48px; width:68px; height:24px; }
+  #cta .nm { font-size:120px; font-weight:700; letter-spacing:-0.05em; }
+  #cta .l1 { font-size:58px; font-weight:600; letter-spacing:-0.03em; margin-top:36px; }
+  #cta .url { margin-top:28px; font-family:"RR Mono", monospace; font-size:40px; background:rgba(255,255,255,.16);
+              padding:16px 34px; border-radius:999px; }
+  #cta .l2 { margin-top:30px; font-size:34px; font-weight:500; color:rgba(255,255,255,.88); }
+  .fade { opacity:0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="107.639" data-width="1920" data-height="1080"
+     data-motion-blur="on" data-motion-blur-shutter="180" data-motion-blur-samples="16">
+
+  <!-- 1 hook -->
+  <div class="scene" id="s-hook"><div class="h1" id="hookline"></div>
+    <div id="slam"><div class="t" id="slamt">Every second counts.</div></div></div>
+
+  <!-- 2 problem + 3 reveal -->
+  <div class="scene" id="s-problem">
+    <div class="h2 muted" id="probtitle"></div>
+    <div class="row" id="row1" style="margin-top:150px">
+      <div class="call" id="c1"><div class="amb" id="amb1"><span class="x"></span>Ambulance</div><div class="tag">1st to call</div><div class="id">C101</div><div class="what">Sprained ankle</div><span class="pill p-min"><i></i>Minor</span></div>
+      <div class="call" id="c2"><div class="tag">2nd to call</div><div class="id">C102</div><div class="what">Cardiac arrest</div><span class="pill p-crit"><i></i>Critical</span></div>
+      <div class="call" id="c3"><div class="tag">3rd to call</div><div class="id">C103</div><div class="what">Road accident</div><span class="pill p-ser"><i></i>Serious</span></div>
+    </div>
+    <div class="note" id="probnote">Help goes to the sprained ankle first. The cardiac arrest waits.</div>
+  </div>
+
+  <div class="scene" id="s-reveal">
+    <div class="brand" id="brand"><div class="logo" id="logo"></div><div class="name" id="name"></div></div>
+    <div class="row" id="row2" style="margin-top:20px">
+      <div class="call" id="d1"><div class="tag" style="background:var(--blue)">Helped 1st</div><div class="id">C102</div><div class="what">Cardiac arrest</div><span class="pill p-crit"><i></i>Critical</span></div>
+      <div class="call" id="d2"><div class="tag" style="background:var(--blue)">2nd</div><div class="id">C103</div><div class="what">Road accident</div><span class="pill p-ser"><i></i>Serious</span></div>
+      <div class="call" id="d3"><div class="tag" style="background:var(--blue)">3rd</div><div class="id">C101</div><div class="what">Sprained ankle</div><span class="pill p-min"><i></i>Minor</span></div>
+    </div>
+  </div>
+
+  <!-- 4-9 walkthrough of the real app -->
+  <div class="scene" id="s-walk" style="display:block">
+    <div id="chiprow"><div id="chip">Register a call</div><div id="step">1 of 6</div></div>
+    <div id="device">
+      <video id="wt" class="clip" data-start="22.292" data-duration="57.872" data-track-index="0" src="walkthrough.mp4" muted playsinline></video>
+    </div>
+    <div id="cap"></div>
+  </div>
+
+  <!-- 10 use cases -->
+  <div class="scene" id="s-uc">
+    <div class="h2" id="uctitle">Made for the people who send help</div>
+    <div class="grid">
+      <div class="uc" id="u0"><div class="dot" style="background:#FFECEB;border:3px solid var(--crit)"></div><div class="lab">Ambulance services</div></div>
+      <div class="uc" id="u1"><div class="dot" style="background:#E8F1FD;border:3px solid var(--blue)"></div><div class="lab">Hospital emergency desks</div></div>
+      <div class="uc" id="u2"><div class="dot" style="background:#FFF3E3;border:3px solid var(--ser)"></div><div class="lab">Campus emergency desks</div></div>
+      <div class="uc" id="u3"><div class="dot" style="background:#E8F7EC;border:3px solid var(--min)"></div><div class="lab">Event medical teams</div></div>
+    </div>
+  </div>
+
+  <!-- 11 inside -->
+  <div class="scene" id="s-in">
+    <div id="dark">
+      <div class="k">INSIDE RAPIDRESCUE</div>
+      <div class="chips">
+        <div class="ch" id="i0" style="border-color:var(--crit)"><b>Priority queue</b><span>Min-heap for waiting calls</span><code>insert O(log n)</code></div>
+        <div class="ch" id="i1" style="border-color:var(--ser)"><b>Linked list</b><span>History of finished trips</span><code>append O(1)</code></div>
+        <div class="ch" id="i2" style="border-color:var(--min)"><b>Array</b><span>The fleet of ambulances</span><code>access O(1)</code></div>
+      </div>
+      <div class="k">TWO ALGORITHMS</div>
+      <div class="chips two">
+        <div class="ch" id="i3" style="border-color:#64D2FF"><b>Linear Search</b><span>Find any call by its ID</span><code>O(n)</code></div>
+        <div class="ch" id="i4" style="border-color:#BF5AF2"><b>Insertion Sort</b><span>Trips, fastest first</span><code>O(n&sup2;)</code></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 call to action -->
+  <div id="cta">
+    <div class="brand" style="gap:30px"><div class="logo"></div><div class="nm">RapidRescue</div></div>
+    <div class="l1 fade" id="ctal1">Free on GitHub</div>
+    <div class="url fade" id="ctaurl">github.com/FardeenAFK/RapidRescue</div>
+    <div class="l2 fade" id="ctal2">Windows &middot; macOS &middot; press &#9654; Play demo</div>
+  </div>
+</div>
+
+<script>
+const D = {"T": 107.639, "S": {"hook": {"name": "hook", "lines": [{"scene": "hook", "line": 0, "text": "When someone calls for an ambulance, every second counts.", "file": "hook_0.wav", "dur": 3.244, "heard": "When someone calls for an ambulance, every second counts.", "missing": [], "start": 0.7, "words": [["When", 0.7, 0.84], ["someone", 0.84, 1.18], ["calls", 1.18, 1.46], ["for", 1.46, 1.7], ["an", 1.7, 1.82], ["ambulance,", 1.82, 2.34], ["every", 2.72, 3.0], ["second", 3.0, 3.3], ["counts.", 3.3, 3.68]]}], "start": 0.0, "end": 4.844}, "problem": {"name": "problem", "lines": [{"scene": "problem", "line": 0, "text": "But a simple queue serves calls in the order they arrive.", "file": "problem_0.wav", "dur": 3.293, "heard": "But a simple queue serves calls in the order they arrive.", "missing": [], "start": 5.344, "words": [["But", 5.344, 5.464], ["a", 5.464, 5.604], ["simple", 5.604, 5.904], ["queue", 5.904, 6.244], ["serves", 6.244, 6.924], ["calls", 6.924, 7.264], ["in", 7.264, 7.464], ["the", 7.464, 7.564], ["order", 7.564, 7.764], ["they", 7.764, 8.024], ["arrive.", 8.024, 8.364]]}, {"scene": "problem", "line": 1, "text": "A sprained ankle that called first would be sent help before a cardiac arrest.", "file": "problem_1.wav", "dur": 4.481, "heard": "A sprained ankle that called first would be sent help before a cardiac arrest.", "missing": [], "start": 9.017, "words": [["A", 9.017, 9.177], ["sprained", 9.177, 9.597], ["ankle", 9.597, 9.917], ["that", 9.917, 10.117], ["called", 10.117, 10.337], ["first", 10.337, 10.797], ["would", 10.797, 11.237], ["be", 11.237, 11.377], ["sent", 11.377, 11.577], ["help", 11.577, 11.877], ["before", 11.877, 12.277], ["a", 12.277, 12.437], ["cardiac", 12.437, 12.817], ["arrest.", 12.817, 13.237]]}], "start": 4.844, "end": 14.698}, "reveal": {"name": "reveal", "lines": [{"scene": "reveal", "line": 0, "text": "That's why we built RapidRescue.", "file": "reveal_0.wav", "dur": 1.839, "heard": "That's why we built Rapid Rescue.", "missing": [], "start": 15.298, "words": [["That's", 15.298, 15.692], ["why", 15.692, 15.889], ["we", 15.889, 16.02], ["built", 16.02, 16.349], ["RapidRescue.", 16.349, 17.137]]}, {"scene": "reveal", "line": 1, "text": "A dispatch desk that always sends help to the most urgent call first.", "file": "reveal_1.wav", "dur": 3.875, "heard": "A dispatch desk that always sends help to the most urgent call first.", "missing": [], "start": 17.517, "words": [["A", 17.517, 17.657], ["dispatch", 17.657, 17.997], ["desk", 17.997, 18.497], ["that", 18.497, 18.797], ["always", 18.797, 19.097], ["sends", 19.097, 19.337], ["help", 19.337, 19.657], ["to", 19.657, 19.877], ["the", 19.877, 19.977], ["most", 19.977, 20.157], ["urgent", 20.157, 20.557], ["call", 20.557, 20.857], ["first.", 20.857, 21.177]]}], "start": 14.698, "end": 22.292}, "register": {"name": "register", "lines": [{"scene": "register", "line": 0, "text": "When a call comes in, type the caller's name, phone and location, and pick the emergency.", "file": "register_0.wav", "dur": 5.159, "heard": "When a call comes in, type the caller's name, phone, and location, and pick the emergency.", "missing": [], "start": 22.742, "words": [["When", 22.742, 22.862], ["a", 22.862, 22.962], ["call", 22.962, 23.142], ["comes", 23.142, 23.442], ["in,", 23.442, 23.822], ["type", 24.102, 24.282], ["the", 24.282, 24.422], ["caller's", 24.422, 24.842], ["name,", 24.842, 25.142], ["phone", 25.482, 25.642], ["and", 25.802, 25.862], ["location,", 25.862, 26.322], ["and", 26.662, 26.742], ["pick", 26.742, 26.942], ["the", 26.942, 27.142], ["emergency.", 27.142, 27.522]]}, {"scene": "register", "line": 1, "text": "Choose a severity, from Critical to Minor, then press Register call.", "file": "register_1.wav", "dur": 4.073, "heard": "Choose a severity from critical to minor, then press register call.", "missing": [], "start": 28.281, "words": [["Choose", 28.281, 28.581], ["a", 28.581, 28.761], ["severity,", 28.761, 29.141], ["from", 29.141, 29.561], ["Critical", 29.561, 29.841], ["to", 29.841, 30.181], ["Minor,", 30.181, 30.441], ["then", 30.901, 31.121], ["press", 31.121, 31.441], ["Register", 31.441, 31.781], ["call.", 31.781, 32.201]]}], "src": [4.4, 16.6], "speed": 1.1129, "start": 22.292, "end": 33.254}, "queue": {"name": "queue", "lines": [{"scene": "queue", "line": 0, "text": "The queue sorts itself.", "file": "queue_0.wav", "dur": 1.367, "heard": "The queue sorts itself.", "missing": [], "start": 33.704, "words": [["The", 33.704, 33.884], ["queue", 33.884, 34.124], ["sorts", 34.124, 34.444], ["itself.", 34.444, 34.764]]}, {"scene": "queue", "line": 1, "text": "The most severe call is always on top, and equal calls keep their arrival order.", "file": "queue_1.wav", "dur": 4.847, "heard": "The most severe call is always on top, and equal calls keep their arrival order.", "missing": [], "start": 35.451, "words": [["The", 35.451, 35.571], ["most", 35.571, 35.751], ["severe", 35.751, 36.071], ["call", 36.071, 36.371], ["is", 36.371, 36.611], ["always", 36.611, 36.951], ["on", 36.951, 37.171], ["top,", 37.171, 37.491], ["and", 37.991, 38.071], ["equal", 38.071, 38.391], ["calls", 38.391, 38.851], ["keep", 38.851, 39.131], ["their", 39.131, 39.371], ["arrival", 39.371, 39.751], ["order.", 39.751, 40.091]]}], "src": [19.0, 30.2], "speed": 1.4099, "start": 33.254, "end": 41.198}, "dispatch": {"name": "dispatch", "lines": [{"scene": "dispatch", "line": 0, "text": "Dispatch next call sends the top call to the first free ambulance.", "file": "dispatch_0.wav", "dur": 3.852, "heard": "Dispatch Next Call sends the top call to the first free ambulance.", "missing": [], "start": 41.648, "words": [["Dispatch", 41.648, 42.028], ["next", 42.028, 42.368], ["call", 42.368, 42.728], ["sends", 42.728, 43.028], ["the", 43.028, 43.228], ["top", 43.228, 43.428], ["call", 43.428, 43.728], ["to", 43.728, 44.088], ["the", 44.088, 44.228], ["first", 44.228, 44.448], ["free", 44.448, 44.748], ["ambulance.", 44.748, 45.208]]}, {"scene": "dispatch", "line": 1, "text": "If every ambulance is busy, the call waits safely in line.", "file": "dispatch_1.wav", "dur": 3.592, "heard": "If every ambulance is busy, the call waits safely in line.", "missing": [], "start": 45.88, "words": [["If", 45.88, 46.04], ["every", 46.04, 46.36], ["ambulance", 46.36, 46.8], ["is", 46.8, 47.08], ["busy,", 47.08, 47.4], ["the", 47.86, 47.92], ["call", 47.92, 48.14], ["waits", 48.14, 48.36], ["safely", 48.36, 48.78], ["in", 48.78, 49.02], ["line.", 49.02, 49.28]]}], "src": [30.4, 45.0], "speed": 1.45, "start": 41.198, "end": 51.267}, "fleet": {"name": "fleet", "lines": [{"scene": "fleet", "line": 0, "text": "In Fleet, press Complete trip when a crew reports back.", "file": "fleet_0.wav", "dur": 3.042, "heard": "In fleet, press complete trip when a crew reports back.", "missing": [], "start": 51.717, "words": [["In", 51.717, 51.897], ["Fleet,", 51.897, 52.177], ["press", 52.517, 52.657], ["Complete", 52.657, 53.017], ["trip", 53.017, 53.337], ["when", 53.337, 53.537], ["a", 53.537, 53.657], ["crew", 53.657, 53.817], ["reports", 53.817, 54.237], ["back.", 54.237, 54.577]]}, {"scene": "fleet", "line": 1, "text": "The response time is filled in for you, and the free ambulance goes straight to the next waiting call.", "file": "fleet_1.wav", "dur": 5.24, "heard": "The response time is filled in for you, and the free ambulance goes straight to the next  waiting call.", "missing": [], "start": 55.139, "words": [["The", 55.139, 55.259], ["response", 55.259, 55.659], ["time", 55.659, 56.019], ["is", 56.019, 56.259], ["filled", 56.259, 56.479], ["in", 56.479, 56.659], ["for", 56.659, 56.799], ["you,", 56.799, 57.059], ["and", 57.399, 57.559], ["the", 57.559, 57.659], ["free", 57.659, 57.859], ["ambulance", 57.859, 58.359], ["goes", 58.359, 58.659], ["straight", 58.659, 59.019], ["to", 59.019, 59.279], ["the", 59.279, 59.379], ["next", 59.379, 59.619], ["waiting", 59.619, 59.879], ["call.", 59.879, 60.219]]}], "src": [45.2, 62.8], "speed": 1.45, "start": 51.267, "end": 63.405}, "history": {"name": "history", "lines": [{"scene": "history", "line": 0, "text": "History keeps every finished trip.", "file": "history_0.wav", "dur": 1.937, "heard": "History keeps every finished trip.", "missing": [], "start": 63.855, "words": [["History", 63.855, 64.215], ["keeps", 64.215, 64.595], ["every", 64.595, 64.995], ["finished", 64.995, 65.275], ["trip.", 65.275, 65.595]]}, {"scene": "history", "line": 1, "text": "Sort them fastest first, or search any call by its ID.", "file": "history_1.wav", "dur": 3.606, "heard": "Sort them fastest first, or search any call by its ID.", "missing": [], "start": 66.172, "words": [["Sort", 66.172, 66.372], ["them", 66.372, 66.572], ["fastest", 66.572, 67.012], ["first,", 67.012, 67.412], ["or", 67.832, 67.992], ["search", 67.992, 68.272], ["any", 68.272, 68.492], ["call", 68.492, 68.752], ["by", 68.752, 68.972], ["its", 68.972, 69.152], ["ID.", 69.152, 69.472]]}], "src": [63.0, 76.9], "speed": 1.45, "start": 63.405, "end": 72.991}, "stats": {"name": "stats", "lines": [{"scene": "stats", "line": 0, "text": "And Statistics sum up the whole shift.", "file": "stats_0.wav", "dur": 2.068, "heard": "and statistics sum up the whole shift.", "missing": [], "start": 73.441, "words": [["And", 73.441, 73.641], ["Statistics", 73.641, 74.221], ["sum", 74.221, 74.581], ["up", 74.581, 74.701], ["the", 74.701, 74.781], ["whole", 74.781, 75.001], ["shift.", 75.001, 75.261]]}], "src": [77.2, 87.6], "speed": 1.45, "start": 72.991, "end": 80.164}, "usecase": {"name": "usecase", "lines": [{"scene": "usecase", "line": 0, "text": "It's made for ambulance services, hospital and campus emergency desks, and event medical teams.", "file": "usecase_0.wav", "dur": 6.188, "heard": "It's made for ambulance services, hospital and campus emergency desks, and event medical  teams.", "missing": [], "start": 80.764, "words": [["It's", 80.764, 81.024], ["made", 81.024, 81.164], ["for", 81.164, 81.404], ["ambulance", 81.404, 81.864], ["services,", 81.864, 82.444], ["hospital", 83.044, 83.404], ["and", 83.404, 83.644], ["campus", 83.644, 84.024], ["emergency", 84.024, 84.484], ["desks,", 84.484, 85.064], ["and", 85.484, 85.604], ["event", 85.604, 85.884], ["medical", 85.884, 86.224], ["teams.", 86.224, 86.684]]}], "start": 80.164, "end": 87.852}, "inside": {"name": "inside", "lines": [{"scene": "inside", "line": 0, "text": "Inside, a priority queue built on a heap, a linked list and an array do the work, with linear search and insertion sort.", "file": "inside_0.wav", "dur": 7.527, "heard": "Inside, a priority queue built on a heap, a linked list, and an array do the work, with  linear search and insertion sort.", "missing": [], "start": 88.452, "words": [["Inside,", 88.452, 88.952], ["a", 89.272, 89.372], ["priority", 89.372, 89.792], ["queue", 89.792, 90.132], ["built", 90.132, 90.352], ["on", 90.352, 90.532], ["a", 90.532, 90.652], ["heap,", 90.652, 90.912], ["a", 91.452, 91.492], ["linked", 91.492, 91.712], ["list", 91.712, 92.012], ["and", 92.252, 92.372], ["an", 92.372, 92.472], ["array", 92.472, 92.732], ["do", 92.732, 92.972], ["the", 92.972, 93.112], ["work,", 93.112, 93.412], ["with", 93.772, 93.972], ["linear", 93.972, 94.312], ["search", 94.312, 94.672], ["and", 94.672, 94.972], ["insertion", 94.972, 95.372], ["sort.", 95.372, 95.772]]}], "start": 87.852, "end": 96.879}, "cta": {"name": "cta", "lines": [{"scene": "cta", "line": 0, "text": "RapidRescue is free on GitHub, for Windows and Mac.", "file": "cta_0.wav", "dur": 3.436, "heard": "Rapid Rescue is free on GitHub for Windows and Mac.", "missing": [], "start": 97.779, "words": [["RapidRescue", 97.779, 98.657], ["is", 98.657, 98.817], ["free", 98.817, 99.137], ["on", 99.137, 99.297], ["GitHub,", 99.297, 99.856], ["for", 99.856, 100.096], ["Windows", 100.096, 100.655], ["and", 100.655, 100.895], ["Mac.", 100.895, 101.215]]}, {"scene": "cta", "line": 1, "text": "Download it, and press Play demo to see it in action.", "file": "cta_1.wav", "dur": 2.844, "heard": "Download it and press play demo to see it in action.", "missing": [], "start": 101.595, "words": [["Download", 101.595, 101.995], ["it,", 101.995, 102.215], ["and", 102.215, 102.535], ["press", 102.535, 102.755], ["Play", 102.755, 103.055], ["demo", 103.055, 103.275], ["to", 103.275, 103.575], ["see", 103.575, 103.715], ["it", 103.715, 103.835], ["in", 103.835, 103.915], ["action.", 103.915, 104.215]]}], "start": 96.879, "end": 107.639}}, "pops": {"uc": [81.404, 83.044, 83.644, 85.604], "in": [89.372, 91.492, 92.472, 93.972, 94.972]}};
+const S = D.S, F = 1 / 30;
+const tl = gsap.timeline({ paused: true });
+const $ = s => document.querySelector(s);
+
+function showScene(id, t, dur) {             // soft blur cross-fade in and out
+  tl.fromTo(id, { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, t);
+  if (dur !== null) tl.to(id, { opacity: 0, filter: "blur(14px)", duration: 0.4, ease: "power2.in" }, t + dur - 0.4);
+}
+function wordsInto(el, words, kill) {           // each word arrives out of a blur as it is spoken
+  const box = $(el);
+  words.forEach(([w, a], i) => {
+    const sp = document.createElement("span");
+    sp.className = "w"; sp.textContent = (i ? " " : "") + w; box.appendChild(sp);
+    tl.fromTo(sp, { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 7 * F, ease: "power2.out" }, a + F);
+  });
+  if (kill !== undefined) tl.set(box.children, { opacity: 0 }, kill);
+}
+function pop(el, t) {
+  tl.fromTo(el, { opacity: 0, y: 26, scale: 0.94, filter: "blur(10px)" },
+               { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.4)" }, t);
+}
+
+// 1 hook
+const H = S.hook, hw = H.lines[0].words;
+const cut = hw.findIndex(w => w[0].toLowerCase().startsWith("every"));
+showScene("#s-hook", H.start, H.end - H.start);
+wordsInto("#hookline", hw.slice(0, cut));
+const slamAt = hw[cut][1] - 0.08;
+tl.fromTo("#slam", { opacity: 0, clipPath: "inset(46% 44% 46% 44% round 28px)" },
+                   { opacity: 1, clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.32, ease: "power3.in" }, slamAt);
+tl.to("#hookline", { opacity: 0, duration: 0.2 }, slamAt);
+tl.fromTo("#slamt", { opacity: 0, filter: "blur(18px)", y: 12 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.4, ease: "power2.out" }, slamAt + 0.25);
+
+// 2 problem
+const P = S.problem;
+showScene("#s-problem", P.start, P.end - P.start);
+wordsInto("#probtitle", [["A",P.lines[0].start],["simple",P.lines[0].start+0.12],["queue:",P.lines[0].start+0.3],["first",P.lines[0].start+0.9],["come,",P.lines[0].start+1.05],["first",P.lines[0].start+1.3],["served.",P.lines[0].start+1.45]]);
+["#c1","#c2","#c3"].forEach((c, i) => pop(c, P.lines[0].start + 1.8 + i * 0.35));
+const p1 = P.lines[1].start;
+tl.fromTo("#amb1", { opacity: 0, x: -260 }, { opacity: 1, x: 0, duration: 1.0, ease: "power3.out" }, p1 + 0.3);
+tl.to("#c2", { boxShadow: "0 0 0 5px #FF3B30, 0 24px 60px rgba(255,59,48,.25)", duration: 0.4 }, p1 + 2.2);
+tl.fromTo("#probnote", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5 }, p1 + 1.6);
+
+// 3 reveal
+const R = S.reveal;
+showScene("#s-reveal", R.start, R.end - R.start);
+const nm = "RapidRescue", nameBox = $("#name");
+const rr = R.lines[0].words.findIndex(w => w[0].startsWith("RapidRescue"));
+const rt = R.lines[0].words[Math.max(0, rr)][1];
+tl.fromTo("#logo", { opacity: 0, scale: 0.5, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "back.out(1.6)" }, rt - 0.35);
+[...nm].forEach((ch, i) => { const sp = document.createElement("span"); sp.textContent = ch; nameBox.appendChild(sp);
+  tl.fromTo(sp, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 4 * F }, rt + i * 1.5 * F); });
+const r1 = R.lines[1].start;
+tl.to("#brand", { y: -150, scale: 0.72, duration: 0.7, ease: "power3.inOut" }, r1 - 0.1);
+["#d1","#d2","#d3"].forEach((c, i) => pop(c, r1 + 0.35 + i * 0.3));
+
+// 4-9 walkthrough
+const W = ["register","queue","dispatch","fleet","history","stats"];
+const chips = ["Register a call","The priority queue","Dispatch next call","Fleet · Complete trip","History · Sort & search","Statistics"];
+const ws = S.register.start, we = S.stats.end;
+tl.set("#s-walk", { opacity: 1 }, ws - 0.01);
+tl.fromTo("#device", { opacity: 0, y: 70, scale: 0.96, filter: "blur(16px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, ws);
+tl.fromTo("#device", { scale: 1 }, { scale: 1.03, duration: we - ws - 1.2, ease: "none" }, ws + 0.7);
+tl.fromTo("#chiprow", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, ws + 0.3);
+W.forEach((n, i) => {
+  const sc = S[n];
+  tl.call(() => { $("#chip").textContent = chips[i]; $("#step").textContent = (i + 1) + " of 6"; }, null, Math.max(ws + 0.3, sc.start));
+  if (i) tl.fromTo("#chip", { scale: 0.9, filter: "blur(6px)" }, { scale: 1, filter: "blur(0px)", duration: 0.35, ease: "back.out(2)", immediateRender: false }, sc.start);
+  sc.lines.forEach((l, j) => {
+    const end = j + 1 < sc.lines.length ? sc.lines[j + 1].start - 0.02 : sc.end - 0.05;
+    const holder = document.createElement("div"); holder.id = "cap_" + n + j; holder.style.position = "absolute";
+    holder.style.left = "0"; holder.style.right = "0"; $("#cap").appendChild(holder);
+    wordsInto("#cap_" + n + j, l.words, end);
+  });
+});
+tl.to(["#device", "#chiprow", "#cap"], { opacity: 0, filter: "blur(14px)", duration: 0.4, ease: "power2.in" }, we - 0.4);
+
+// 10 use cases
+const U = S.usecase;
+showScene("#s-uc", U.start, U.end - U.start);
+tl.fromTo("#uctitle", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, U.start + 0.1);
+D.pops.uc.forEach((t, i) => pop("#u" + i, t - 0.05));
+
+// 11 inside
+const I = S.inside;
+showScene("#s-in", I.start, I.end - I.start);
+tl.fromTo("#dark", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, I.start + 0.05);
+D.pops.in.forEach((t, i) => pop("#i" + i, t - 0.05));
+
+// 12 call to action: the blue card grows from a dot
+const C = S.cta;
+tl.set("#cta", { opacity: 1 }, C.start);
+tl.fromTo("#cta", { clipPath: "circle(0px at 50% 50%)" }, { clipPath: "circle(1200px at 50% 50%)", duration: 0.75, ease: "power3.inOut" }, C.start);
+tl.fromTo("#ctal1", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5 }, C.lines[0].words[4][1]);
+tl.fromTo("#ctaurl", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, C.lines[0].words[4][1] + 0.35);
+tl.fromTo("#ctal2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5 }, C.lines[1].start + 0.6);
+
+tl.to({}, { duration: 0.01 }, D.T - 0.01);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
