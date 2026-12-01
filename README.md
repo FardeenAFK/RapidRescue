@@ -10,12 +10,6 @@ RapidRescue is a desktop app for an emergency dispatch desk. Calls come in, the 
 
 [**▶ RapidRescue in 30 seconds**](docs/media/RapidRescue-30s.mp4): the problem, the five steps (register, queue, dispatch, complete, review) and where to get it. A longer [1:48 explainer](docs/media/RapidRescue-Explainer.mp4) explains every button.
 
-## Project documents
-
-- [Final presentation (PowerPoint)](docs/RapidRescue_Final_Presentation.pptx): team and topic, motivation, objectives, class diagram, demo video, challenges
-- [Report (PDF)](docs/RapidRescue_Technical_Report.pdf): introduction, objectives, team roles, class diagram, demo screenshots, conclusion
-- [UML class diagram](docs/diagram/class-diagram.svg)
-
 ## Download
 
 Go to **[Releases](../../releases/latest)** and pick your computer. Java is already inside these downloads, so there is nothing else to install.
@@ -87,8 +81,6 @@ test/rapidrescue/RapidRescueTests.java       18 logic tests
 test/rapidrescue/gui/GuiButtonTest.java      presses every button in the real window (45 checks)
 ```
 
-The report is in [docs/RapidRescue_Technical_Report.pdf](docs/RapidRescue_Technical_Report.pdf) and the UML class diagram in [docs/diagram/class-diagram.svg](docs/diagram/class-diagram.svg).
-
 ## Build from source
 
 Needs Java 17 or newer.
@@ -116,6 +108,6 @@ BIC2214 Data Structures & Algorithms, UCSI University (Bangladesh Branch Campus)
 | MD Zahirul Islam | 1702600421 | Singly linked list (trip history) | Linear Search, completing trips, auto-dispatch | History and search |
 | Md Fardeen Islam | 1702600414 | Array of ambulances (fleet) | Insertion Sort, statistics | Main window, Queue, Fleet, guided demo |
 
-Each member also wrote the tests for their own part; integration, the report and the presentation were done together.
+Each member also wrote the tests for their own part; the parts were integrated together.
 
 *RapidRescue is a student project for learning, not a certified medical or emergency system.*

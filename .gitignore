@@ -31,3 +31,10 @@ promo/short/parts.txt
 promo/short/voice/clips/
 promo/RapidRescue-Explainer-GitHub.mp4
 presentation/*.pptx
+# course deliverables stay off GitHub
+docs/*.pdf
+docs/*.pptx
+docs/report/
+docs/diagram/
+docs/media/demo-frame.png
+presentation/
