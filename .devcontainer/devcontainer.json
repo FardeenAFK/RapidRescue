@@ -1,0 +1,12 @@
+{
+  "name": "RapidRescue (Java 17 + desktop for the window)",
+  "image": "mcr.microsoft.com/devcontainers/java:1-17",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "RapidRescue desktop (password: vscode)", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "bash build.sh"
+}

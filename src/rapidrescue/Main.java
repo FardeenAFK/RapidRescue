@@ -35,6 +35,12 @@ public class Main {
         boolean console = args.length > 0 && args[0].equalsIgnoreCase("--console");
         boolean demo = args.length > 0 && args[0].equalsIgnoreCase("--demo");
         if (console || java.awt.GraphicsEnvironment.isHeadless()) {
+            if (!console) {
+                System.out.println("No screen found, so the text menu is shown instead of the window.");
+                System.out.println("In GitHub Codespaces: open the Ports tab, open port 6080 (password: vscode),");
+                System.out.println("then run  java -jar RapidRescue.jar  again. See README, \"Run in GitHub Codespaces\".");
+                System.out.println();
+            }
             new Main().run();
         } else {
             RapidRescueApp.launch(demo);

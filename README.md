@@ -67,7 +67,7 @@ RapidRescue was built for **BIC2214 Data Structures & Algorithms**. It uses thre
 
 | Part | Used for | Cost |
 |---|---|---|
-| **Priority queue (min-heap)**, built by hand | Waiting calls; most severe first, then arrival order | insert / remove next O(log n), peek O(1) |
+| **Priority queue (min-heap)**, built by hand | Waiting calls; most severe first, then arrival order | insert / remove next O(log n), peek O(1); registering a call is O(n) overall because of the duplicate-phone check |
 | **Singly linked list with tail**, built by hand | History of finished trips | append O(1), traverse O(n) |
 | **Array** | The fleet of 5 ambulances | direct access O(1) |
 | **Linear Search** | Find any call by its ID | O(n) |
@@ -82,20 +82,39 @@ src/rapidrescue/
   gui/      RapidRescueApp (window + guided demo), Ui (Apple-style look)
   Main.java (window, --demo, or --console)
 test/rapidrescue/RapidRescueTests.java       18 logic tests
+test/rapidrescue/ComplexityCheck.java        measures every Big-O (8 checks)
 test/rapidrescue/gui/GuiButtonTest.java      presses every button in the real window (45 checks)
 ```
+
+## Run in GitHub Codespaces (Linux, in the browser)
+
+A codespace has no screen of its own, so on its own the app falls back to the text menu. This repository adds a small desktop to the codespace so the real window can open:
+
+1. On GitHub: **Code** › **Codespaces** › **Create codespace on main**. It installs Java 17, builds the app and runs the tests by itself.
+   An older codespace made before this was added: press F1 › **Codespaces: Rebuild Container** once.
+2. Open the **Ports** tab, find port **6080** (RapidRescue desktop) and click the globe icon. In the page that opens click **Connect** and type the password **`vscode`**.
+3. In the codespace terminal:
+
+```bash
+java -jar RapidRescue.jar           # the window appears in the desktop tab
+java -jar RapidRescue.jar --demo    # the window plus the guided demo
+java -jar RapidRescue.jar --console # the text menu, no desktop needed
+```
+
+If you see "No screen found", the desktop is not running yet: do step 2 first (or rebuild the container as in step 1).
 
 ## Build from source
 
 Needs Java 17 or newer.
 
 ```bash
-./build.sh                                    # Mac / Linux: compile, run 18 tests, make RapidRescue.jar
+./build.sh                                    # Mac / Linux: compile, run 18 tests + 8 complexity checks, make RapidRescue.jar
 build.bat                                     # Windows: the same
 java -jar RapidRescue.jar                     # open the app
 java -jar RapidRescue.jar --demo              # open it and play the guided demo
 java -jar RapidRescue.jar --console           # text menu
 java -cp out rapidrescue.gui.GuiButtonTest    # press every button automatically (45 checks)
+java -cp out rapidrescue.ComplexityCheck      # measure every Big-O while n doubles (8 checks)
 ```
 
 Every push of a version tag (`v*`) builds the Windows and Mac downloads on GitHub's own machines, with Java bundled by `jpackage`, and attaches them to a release. See [.github/workflows/release.yml](.github/workflows/release.yml).
