@@ -8,7 +8,11 @@ RapidRescue is a desktop app for an emergency dispatch desk. Calls come in, the 
 
 ## Watch it in 30 seconds
 
-[**▶ RapidRescue in 30 seconds**](docs/media/RapidRescue-30s.mp4): the problem, the five steps (register, queue, dispatch, complete, review) and where to get it. A longer [1:48 explainer](docs/media/RapidRescue-Explainer.mp4) explains every button.
+Press play (turn the sound on): the problem, the five steps (register, queue, dispatch, complete, review) and where to get it.
+
+https://github.com/user-attachments/assets/7a3f7a2c-f1f9-4fde-aab0-01ff57d7754d
+
+A longer [1:48 explainer](docs/media/RapidRescue-Explainer.mp4) explains every button.
 
 ## Download
 
